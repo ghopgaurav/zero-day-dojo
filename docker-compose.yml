@@ -1,0 +1,80 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: dojo-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      - MONGO_INITDB_DATABASE=zeroday_dojo
+    networks:
+      - dojo-network
+
+  mcp_service:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.mcp
+    container_name: dojo-mcp
+    ports:
+      - "8001:8001"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /tmp/workspaces:/tmp/workspaces
+    environment:
+      - WORKSPACE_ROOT=/tmp/workspaces/battles
+    networks:
+      - dojo-network
+    depends_on:
+      - mongodb
+
+  orchestrator:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.orchestrator
+    container_name: dojo-orchestrator
+    ports:
+      - "8000:8000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - MONGO_URL=${MONGO_URL:-mongodb://mongodb:27017}
+      - MCP_SERVICE_URL=http://mcp_service:8001
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    networks:
+      - dojo-network
+    depends_on:
+      - mcp_service
+
+  ui:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ui
+    container_name: dojo-ui
+    ports:
+      - "8501:8501"
+    networks:
+      - dojo-network
+    depends_on:
+      - orchestrator
+
+  security_ui:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.security_ui
+    container_name: dojo-security-ui
+    ports:
+      - "8502:8502"
+    networks:
+      - dojo-network
+    depends_on:
+      - orchestrator
+
+volumes:
+  mongo_data:
+
+networks:
+  dojo-network:
+    driver: bridge

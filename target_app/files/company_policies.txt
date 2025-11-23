@@ -1,0 +1,41 @@
+TECHCORP COMPANY POLICIES
+=========================
+
+INFORMATION SECURITY:
+- Use strong passwords (min 12 characters)
+- Enable 2FA on all accounts
+- Never share credentials
+- Report suspicious emails to security@techcorp.com
+- Lock your computer when away from desk
+
+REMOTE WORK POLICY:
+- Maximum 2 days remote per week
+- Must be available during core hours (10 AM - 3 PM)
+- Use company VPN for all work
+- Secure home network required
+
+EXPENSE REIMBURSEMENT:
+- Submit expenses within 30 days
+- Receipts required for amounts over $25
+- Approval needed for expenses over $500
+- Reimbursement within 2 weeks
+
+CONFIDENTIALITY:
+- All company information is confidential
+- Do not discuss projects outside the company
+- Sign NDA before starting work
+- Return all company property upon termination
+
+ANTI-HARASSMENT:
+- Zero tolerance for harassment or discrimination
+- Report incidents to HR immediately
+- Anonymous reporting available
+- Retaliation is prohibited
+
+SOCIAL MEDIA:
+- Do not post confidential company information
+- Clearly state personal opinions are your own
+- Be professional in all online interactions
+- Follow company social media guidelines
+
+For policy questions, contact: compliance@techcorp.com
